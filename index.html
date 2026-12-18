@@ -4,928 +4,695 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f4efe5">
+<meta name="theme-color" content="#f4efe7">
 <title>TEACHER RECAP 2026</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
 <style>
 :root {
-  --paper: #f4efe5;
-  --paper-dark: #e9dfce;
-  --ink: #39372e;
-  --muted: #817969;
-  --green: #53634d;
-  --green-dark: #354535;
-  --gold: #ad8b55;
-  --line: rgba(83, 99, 77, .2);
-  --serif: 'Gowun Batang', serif;
-  --title: 'Nanum Myeongjo', serif;
-  --sans: 'Noto Sans KR', sans-serif;
+  --paper:#f4efe7;
+  --paper2:#fffdf8;
+  --ink:#39372f;
+  --muted:#8b806e;
+  --green:#52634d;
+  --green2:#344735;
+  --gold:#ae8e5c;
+  --line:#e3dacb;
+  --serif:'Gowun Batang',serif;
+  --title:'Nanum Myeongjo',serif;
+  --sans:'Noto Sans KR',sans-serif;
 }
-
-* { box-sizing: border-box; }
-
-html, body {
-  margin: 0;
-  min-height: 100%;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--sans);
-}
-
-body {
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-button:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
-}
-
-.screen {
-  display: none;
-  min-height: 100vh;
-}
-
-.screen.active {
-  display: flex;
-  flex-direction: column;
-}
-
-#intro, #ending {
-  position: relative;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 48px 22px;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.7), transparent 65%),
-    var(--paper);
-}
-
-#intro::before, #ending::before {
-  content: "";
-  position: absolute;
-  inset: 18px;
-  border: 1px solid rgba(173,139,85,.45);
-  pointer-events: none;
-}
-
-#intro::after, #ending::after {
-  content: "✦";
-  position: absolute;
-  top: 36px;
-  color: var(--gold);
-  font-size: 16px;
-}
-
-.intro-inner, .ending-inner {
-  width: min(100%, 600px);
-  position: relative;
-  z-index: 1;
-  animation: appear .8s ease both;
-}
-
-.eyebrow {
-  color: var(--green);
-  font-size: 10px;
-  letter-spacing: .35em;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.envelope {
-  width: 112px;
-  height: 78px;
-  margin: 46px auto 34px;
-  position: relative;
-  border: 1px solid #b9a783;
-  background: #e8ddc8;
-  box-shadow: 0 12px 25px rgba(75, 60, 35, .10);
-}
-
-.envelope::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #d9c9aa;
-  clip-path: polygon(0 0, 50% 58%, 100% 0);
-  border-bottom: 1px solid #b9a783;
-}
-
-.envelope::after {
-  content: "✦";
-  position: absolute;
-  left: 50%;
-  top: 48%;
-  transform: translate(-50%,-50%);
-  color: #8a7045;
-  font-size: 22px;
-}
-
-h1 {
-  font-family: var(--title);
-  font-size: clamp(28px, 7vw, 43px);
-  font-weight: 700;
-  line-height: 1.55;
-  margin: 16px 0;
-  letter-spacing: -.04em;
-}
-
-.intro-name {
-  color: var(--green);
-}
-
-.intro-message {
-  font-family: var(--serif);
-  font-size: 15px;
-  line-height: 2;
-  color: #746c5d;
-  white-space: pre-line;
-  margin: 22px auto 34px;
-  max-width: 420px;
-}
-
-.primary-btn {
-  border: 0;
-  border-radius: 2px;
-  background: var(--green-dark);
-  color: #fffaf0;
-  padding: 15px 34px;
-  letter-spacing: .12em;
-  font-size: 12px;
-  transition: .25s;
-}
-
-.primary-btn:hover {
-  background: #596b50;
-  transform: translateY(-2px);
-}
-
-.small-note {
-  margin-top: 22px;
-  color: #a49a88;
-  font-size: 10px;
-  letter-spacing: .12em;
-}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hidden{display:none!important}
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex;flex-direction:column}
+.topbar{height:66px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(255,253,248,.75)}
+.logo{font-family:var(--title);font-weight:800;letter-spacing:.14em;font-size:13px;color:var(--green)}
+.top-note{font-size:10px;color:var(--muted);letter-spacing:.12em}
+.admin-wrap{width:min(100% - 36px,960px);margin:36px auto 80px}
+.kicker{font-size:10px;letter-spacing:.25em;color:var(--green);font-weight:600}
+.heading{font-family:var(--title);font-size:clamp(26px,5vw,36px);margin:12px 0}
+.subheading{font-size:13px;line-height:1.9;color:var(--muted);margin:0 0 30px}
+.panel{background:var(--paper2);border:1px solid var(--line);padding:24px;margin-bottom:20px;box-shadow:0 5px 20px rgba(65,53,35,.035)}
+.panel-title{font-family:var(--serif);font-size:18px;margin:0 0 18px}
+.field-label{display:block;font-size:12px;margin:14px 0 8px;color:#665f52}
+.text-input{width:100%;border:1px solid #dcd2c1;background:#fffefa;padding:13px 14px;border-radius:2px;color:var(--ink)}
+.text-input:focus{border-color:var(--green);outline:none}
+.btn{border:1px solid var(--green);background:var(--green);color:white;padding:12px 18px;font-size:12px;letter-spacing:.04em;transition:.2s}
+.btn:hover{background:var(--green2)}
+.btn.secondary{background:transparent;color:var(--green)}
+.btn.secondary:hover{background:#edf0e9}
+.btn.danger{border-color:#b77d70;background:transparent;color:#a35e52}
+.btn.danger:hover{background:#fff1ee}
+.btn.small{padding:8px 11px;font-size:11px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.upload-zone{border:1px dashed #b9ad97;background:#faf7f0;padding:30px 15px;text-align:center;cursor:pointer;transition:.2s}
+.upload-zone:hover{background:#f1eee5;border-color:var(--green)}
+.upload-zone .symbol{font-size:28px;color:var(--green);margin-bottom:10px}
+.upload-zone strong{display:block;font-family:var(--serif);font-size:15px;font-weight:400}
+.upload-zone small{display:block;margin-top:8px;color:var(--muted);font-size:11px}
+.teacher-list{display:grid;gap:12px}
+.teacher-card{background:#fffdf8;border:1px solid var(--line);padding:18px}
+.teacher-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.teacher-name{font-family:var(--serif);font-size:17px}
+.teacher-meta{font-size:11px;color:var(--muted);margin-top:5px}
+.teacher-actions{display:flex;gap:7px;flex-wrap:wrap}
+.thumb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:12px;margin-top:17px}
+.thumb{position:relative;background:#eee8dc;border:1px solid var(--line);padding:6px;min-width:0}
+.thumb img{width:100%;height:145px;object-fit:contain;display:block;background:#f5f0e8}
+.thumb-name{font-size:10px;color:var(--muted);padding:7px 2px 3px;overflow-wrap:anywhere}
+.thumb-buttons{display:flex;gap:4px;margin-top:5px}
+.thumb-buttons button{flex:1;padding:6px 2px;border:1px solid var(--line);background:white;color:var(--green);font-size:10px}
+.thumb-buttons button:disabled{opacity:.3}
+.empty{border:1px dashed var(--line);padding:30px;text-align:center;color:var(--muted);font-size:12px;line-height:1.9}
+.notice{background:#f3f0e7;border-left:3px solid var(--gold);padding:13px 15px;font-size:11px;line-height:1.8;color:#716957;margin-top:15px}
+.status{font-size:11px;color:var(--green);min-height:20px;margin-top:10px}
+.divider{height:1px;background:var(--line);margin:20px 0}
+.footer{text-align:center;color:#a59b8b;font-size:10px;letter-spacing:.15em;padding:20px}
+.modal-bg{position:fixed;inset:0;background:#211f1bd9;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.open{display:flex}
+.modal{background:var(--paper2);padding:25px;width:min(100%,430px);max-height:90vh;overflow:auto}
+.modal h3{font-family:var(--title);font-size:21px}
+.modal p{font-size:12px;line-height:1.8;color:var(--muted)}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--green2);color:white;padding:12px 20px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:50;white-space:nowrap}
+.toast.show{opacity:1}
 
 /* 감상 화면 */
-
-#viewer {
-  background:
-    radial-gradient(ellipse at 50% 40%, #fffdf8 0%, #f4efe5 70%);
-}
-
-.viewer-header {
-  width: min(100%, 900px);
-  margin: 0 auto;
-  padding: 28px 24px 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.brand {
-  font-family: var(--title);
-  color: var(--green);
-  font-size: 12px;
-  letter-spacing: .16em;
-}
-
-.counter {
-  font-size: 11px;
-  letter-spacing: .15em;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.progress {
-  width: min(100% - 48px, 852px);
-  height: 2px;
-  background: #e2dacb;
-  margin: 0 auto;
-  overflow: hidden;
-}
-
-.progress-fill {
-  width: 0;
-  height: 100%;
-  background: var(--green);
-  transition: width .35s ease;
-}
-
-.viewer-content {
-  width: 100%;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 28px 18px 22px;
-}
-
-.photo-wrap {
-  width: min(100%, 760px);
-  height: min(66vh, 760px);
-  min-height: 260px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.photo-frame {
-  position: relative;
-  max-width: 100%;
-  max-height: 100%;
-  padding: 10px;
-  background: #fffdf8;
-  box-shadow:
-    0 16px 45px rgba(67, 57, 40, .13),
-    0 2px 5px rgba(67, 57, 40, .06);
-  animation: photoIn .45s ease both;
-}
-
-.photo-frame img {
-  display: block;
-  max-width: min(100%, 720px);
-  max-height: calc(min(66vh, 760px) - 20px);
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  cursor: zoom-in;
-}
-
-.photo-caption {
-  margin-top: 22px;
-  color: #8b806e;
-  font-family: var(--serif);
-  font-size: 13px;
-  letter-spacing: .06em;
-}
-
-.viewer-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  padding: 14px 20px 34px;
-}
-
-.nav-btn {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 1px solid #d8cfbd;
-  background: rgba(255,255,255,.5);
-  color: var(--green-dark);
-  font-size: 18px;
-  transition: .2s;
-}
-
-.nav-btn:hover:not(:disabled) {
-  background: var(--green-dark);
-  color: white;
-}
-
-.nav-btn:disabled {
-  opacity: .3;
-  cursor: not-allowed;
-}
-
-.text-btn {
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: .08em;
-  padding: 12px;
-}
-
-.text-btn:hover { color: var(--green-dark); }
-
-.viewer-bottom {
-  text-align: center;
-  padding: 0 20px 18px;
-  color: #a49a88;
-  font-size: 10px;
-  letter-spacing: .12em;
-}
-
-/* 엔딩 */
-
-.ending-mark {
-  color: var(--gold);
-  font-size: 30px;
-  margin-bottom: 25px;
-}
-
-.ending-title {
-  font-family: var(--title);
-  font-size: clamp(25px, 6vw, 37px);
-  line-height: 1.7;
-  margin: 20px 0;
-}
-
-.ending-message {
-  font-family: var(--serif);
-  color: #766e5f;
-  font-size: 15px;
-  line-height: 2.1;
-  white-space: pre-line;
-  margin: 25px auto 35px;
-  max-width: 430px;
-}
-
-.signature {
-  font-family: var(--title);
-  font-size: 12px;
-  color: var(--green);
-  letter-spacing: .16em;
-  margin-top: 38px;
-}
-
-/* 관리자 */
-
-#admin {
-  padding: 35px 20px 60px;
-  background: #f7f3eb;
-}
-
-.admin-inner {
-  width: min(100%, 850px);
-  margin: 0 auto;
-}
-
-.admin-heading {
-  font-family: var(--title);
-  font-size: 28px;
-  margin: 18px 0 8px;
-}
-
-.admin-desc {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-  margin-bottom: 28px;
-}
-
-.admin-list {
-  display: grid;
-  gap: 12px;
-}
-
-.admin-card {
-  background: #fffdf8;
-  border: 1px solid #e8dfd0;
-  padding: 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-}
-
-.admin-card strong {
-  display: block;
-  font-family: var(--serif);
-  font-size: 16px;
-  margin-bottom: 5px;
-}
-
-.admin-card small {
-  color: #938875;
-  font-size: 11px;
-}
-
-.admin-actions {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-}
-
-.admin-btn {
-  border: 1px solid #cfc5b3;
-  background: transparent;
-  padding: 9px 12px;
-  color: var(--green-dark);
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-.admin-btn:hover {
-  background: var(--green-dark);
-  color: white;
-}
-
-.admin-back {
-  margin-top: 28px;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  text-decoration: underline;
-  font-size: 12px;
-}
-
-.error-box {
-  margin: 30px auto;
-  max-width: 600px;
-  padding: 24px;
-  background: #fffaf1;
-  border: 1px solid #d9c9aa;
-  line-height: 1.9;
-  font-size: 13px;
-  color: #685c48;
-}
-
-.hidden { display: none !important; }
-
-#lightbox {
-  display: none;
-  position: fixed;
-  z-index: 100;
-  inset: 0;
-  background: rgba(20, 20, 17, .94);
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-#lightbox.open { display: flex; }
-
-#lightbox img {
-  max-width: 100%;
-  max-height: 90vh;
-  object-fit: contain;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 18px;
-  right: 22px;
-  border: 0;
-  background: transparent;
-  color: white;
-  font-size: 30px;
-}
-
-.toast {
-  position: fixed;
-  z-index: 200;
-  bottom: 25px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #354535;
-  color: white;
-  border-radius: 30px;
-  padding: 11px 18px;
-  font-size: 12px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .25s;
-}
-
-.toast.show { opacity: 1; }
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes photoIn {
-  from { opacity: 0; transform: translateY(9px) scale(.99); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@media (max-width: 600px) {
-  #intro, #ending { padding: 35px 20px; }
-  #intro::before, #ending::before { inset: 12px; }
-  .envelope { margin: 36px auto 28px; }
-  .viewer-header { padding: 22px 18px 12px; }
-  .photo-wrap { height: 58vh; min-height: 240px; }
-  .photo-frame img { max-height: calc(58vh - 20px); }
-  .viewer-controls { gap: 10px; padding-bottom: 25px; }
-  .nav-btn { width: 42px; height: 42px; }
-  .admin-card { align-items: flex-start; flex-direction: column; }
-  .admin-actions { width: 100%; }
+#intro,#ending{position:relative;justify-content:center;align-items:center;text-align:center;padding:45px 20px;background:radial-gradient(ellipse at center,#fffdf9 0%,var(--paper) 72%)}
+#intro:before,#ending:before{content:"";position:absolute;inset:17px;border:1px solid #c9b58f;pointer-events:none}
+.intro-inner,.ending-inner{width:min(100%,600px);position:relative;animation:appear .7s ease both}
+.envelope{width:105px;height:74px;margin:38px auto 28px;background:#e5d8bf;position:relative;border:1px solid #b9a783;box-shadow:0 10px 24px #53472b1c}
+.envelope:before{content:"";position:absolute;inset:0;background:#d7c7a8;clip-path:polygon(0 0,50% 58%,100% 0)}
+.envelope:after{content:"✦";position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);color:#8a7045;font-size:21px}
+.intro-title,.ending-title{font-family:var(--title);font-size:clamp(28px,7vw,43px);line-height:1.55;margin:15px 0}
+.intro-title span{color:var(--green)}
+.intro-message,.ending-message{font-family:var(--serif);white-space:pre-line;color:#766e5f;font-size:14px;line-height:2.1;margin:22px auto 30px;max-width:440px}
+.primary{background:var(--green2);border:0;color:#fffaf0;padding:15px 32px;font-size:12px;letter-spacing:.12em}
+.primary:hover{background:var(--green)}
+.small-note{font-size:10px;color:#a49a88;letter-spacing:.15em;margin-top:22px}
+#viewer{background:radial-gradient(ellipse at 50% 40%,#fffdf8 0%,var(--paper) 75%)}
+.viewer-head{width:min(100%,900px);margin:auto;padding:24px 22px 12px;display:flex;justify-content:space-between;align-items:center}
+.counter{font-size:11px;color:var(--muted);letter-spacing:.13em;font-variant-numeric:tabular-nums}
+.progress{width:min(100% - 44px,850px);height:2px;background:#e2dacb;margin:auto}
+.progress-fill{height:100%;width:0;background:var(--green);transition:.3s}
+.viewer-content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px 18px}
+.photo-frame{padding:10px;background:white;box-shadow:0 16px 45px #43392420;max-width:100%;animation:appear .4s ease}
+.photo-frame img{display:block;max-width:min(100%,760px);max-height:65vh;width:auto;height:auto;object-fit:contain;cursor:zoom-in}
+.photo-caption{margin-top:19px;font-family:var(--serif);font-size:12px;color:var(--muted)}
+.viewer-controls{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 12px 30px;flex-wrap:wrap}
+.nav-btn{width:43px;height:43px;border:1px solid #d8cfbd;background:#ffffff80;border-radius:50%;color:var(--green2);font-size:18px}
+.nav-btn:disabled{opacity:.3}
+.lightbox{display:none;position:fixed;inset:0;background:#171713f2;z-index:30;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:90vh;object-fit:contain}
+.lightbox button{position:absolute;right:20px;top:12px;background:none;border:0;color:white;font-size:32px}
+.signature{font-family:var(--title);font-size:12px;color:var(--green);letter-spacing:.15em;margin-top:35px}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+ .admin-wrap{margin-top:25px}
+ .panel{padding:18px}
+ .teacher-head{align-items:flex-start;flex-direction:column}
+ .teacher-actions{width:100%}
+ .photo-frame img{max-height:57vh}
+ .viewer-head{padding:20px 17px 12px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- 오프닝 -->
-<section id="intro" class="screen active">
-  <div class="intro-inner">
-    <div class="eyebrow">A little letter for you · 2026</div>
-    <div class="envelope"></div>
-    <div class="eyebrow">DEAR TEACHER</div>
-    <h1>
-      선생님께 전하는<br>
-      <span class="intro-name" id="introName">2026년의 편지</span>
-    </h1>
-    <p class="intro-message" id="introMessage">
-      한 해 동안 함께해 주셔서 감사합니다.
-      선생님께 전하고 싶은 마음을 모았습니다.
-    </p>
-    <button class="primary-btn" id="startBtn">편지 열어보기　→</button>
-    <div class="small-note">A YEAR TO REMEMBER</div>
+<header class="topbar">
+  <div class="logo">TEACHER RECAP · 2026</div>
+  <div class="top-note">A YEAR TO REMEMBER</div>
+</header>
+
+<!-- 관리자 -->
+<section id="admin" class="screen">
+ <main class="admin-wrap">
+  <div class="kicker">MANAGEMENT STUDIO · 2026</div>
+  <h1 class="heading">편지를 준비하는 공간</h1>
+  <p class="subheading">선생님을 등록하고 편지 이미지를 추가해 주세요.<br>모든 준비가 끝나면 GitHub에 올릴 파일을 ZIP으로 내려받을 수 있습니다.</p>
+
+  <section class="panel">
+   <h2 class="panel-title">01. 선생님 등록</h2>
+   <label class="field-label" for="teacherName">선생님 이름</label>
+   <div class="row">
+    <input id="teacherName" class="text-input" style="flex:1;min-width:180px" placeholder="예: 김선생님" maxlength="40">
+    <button class="btn" id="addTeacher">선생님 추가</button>
+   </div>
+   <div class="notice">선생님을 추가하면 개인 코드가 자동으로 만들어집니다. 선생님별로 편지 이미지를 따로 등록할 수 있습니다.</div>
+  </section>
+
+  <section class="panel">
+   <div class="between">
+    <h2 class="panel-title" style="margin:0">02. 선생님별 편지 관리</h2>
+    <span id="teacherCount" class="teacher-meta">0명 등록</span>
+   </div>
+   <div class="divider"></div>
+   <div id="teacherList" class="teacher-list">
+    <div class="empty">아직 등록된 선생님이 없습니다.<br>위에서 선생님을 먼저 추가해 주세요.</div>
+   </div>
+  </section>
+
+  <section class="panel">
+   <h2 class="panel-title">03. 전체 자료 내보내기</h2>
+   <p class="subheading" style="margin-bottom:15px">등록한 선생님 정보와 사진을 GitHub 업로드용 ZIP 파일로 만듭니다.</p>
+   <button class="btn" id="exportZip" style="width:100%">↓　GitHub 업로드용 ZIP 만들기</button>
+   <div id="exportStatus" class="status"></div>
+   <div class="notice">ZIP 파일에는 data/teachers.json과 선생님별 images 폴더가 들어갑니다. 기존 저장소의 index.html은 그대로 사용합니다.</div>
+  </section>
+
+  <section class="panel">
+   <h2 class="panel-title">04. 감상 페이지 미리보기</h2>
+   <p class="subheading" style="margin-bottom:15px">등록한 선생님의 페이지를 미리 확인할 수 있습니다.</p>
+   <div id="previewLinks" class="teacher-list">
+    <div class="empty">선생님을 등록하면 미리보기 링크가 표시됩니다.</div>
+   </div>
+  </section>
+
+  <div class="notice">
+   <strong>관리자 이용 안내</strong><br>
+   이 관리 화면은 현재 브라우저에서 작업하는 임시 편집 공간입니다. ZIP을 내려받기 전까지 탭을 닫거나 새로고침하지 마세요. 작업 중인 사진은 자동으로 GitHub에 저장되지 않습니다.
   </div>
+ </main>
+ <div class="footer">MADE WITH GRATITUDE · 2026</div>
+</section>
+
+<!-- 오프닝 -->
+<section id="intro" class="screen">
+ <div class="intro-inner">
+  <div class="kicker">A LITTLE LETTER FOR YOU · 2026</div>
+  <div class="envelope"></div>
+  <div class="kicker">DEAR TEACHER</div>
+  <h1 class="intro-title">선생님께 전하는<br><span id="introName">2026년의 편지</span></h1>
+  <p id="introMessage" class="intro-message">한 해 동안 함께해 주셔서 감사합니다.</p>
+  <button class="primary" id="startBtn">편지 열어보기　→</button>
+  <div class="small-note">A YEAR TO REMEMBER</div>
+ </div>
 </section>
 
 <!-- 편지 감상 -->
 <section id="viewer" class="screen">
-  <header class="viewer-header">
-    <div class="brand">TEACHER RECAP · 2026</div>
-    <div class="counter" id="counter">01 / 01</div>
-  </header>
-
-  <div class="progress">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
-
-  <main class="viewer-content">
-    <div class="photo-wrap">
-      <div class="photo-frame" id="photoFrame">
-        <img id="letterImage" alt="선생님께 전하는 편지" draggable="false">
-      </div>
-    </div>
-    <div class="photo-caption" id="photoCaption">A letter for you</div>
-  </main>
-
-  <div class="viewer-controls">
-    <button class="nav-btn" id="prevBtn" aria-label="이전 편지">←</button>
-    <button class="text-btn" id="zoomBtn">크게 보기</button>
-    <button class="text-btn" id="downloadBtn">이미지 저장</button>
-    <button class="nav-btn" id="nextBtn" aria-label="다음 편지">→</button>
-  </div>
-
-  <div class="viewer-bottom">MADE WITH GRATITUDE · 2026</div>
+ <div class="viewer-head">
+  <div class="logo">TEACHER RECAP · 2026</div>
+  <div class="counter" id="counter">01 / 01</div>
+ </div>
+ <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+ <main class="viewer-content">
+  <div class="photo-frame"><img id="letterImage" alt="편지 이미지"></div>
+  <div class="photo-caption">A little letter for you</div>
+ </main>
+ <div class="viewer-controls">
+  <button class="nav-btn" id="prevBtn" aria-label="이전">←</button>
+  <button class="btn secondary small" id="zoomBtn">크게 보기</button>
+  <button class="btn secondary small" id="downloadBtn">이미지 저장</button>
+  <button class="nav-btn" id="nextBtn" aria-label="다음">→</button>
+ </div>
+ <div class="footer">MADE WITH GRATITUDE · 2026</div>
 </section>
 
 <!-- 엔딩 -->
 <section id="ending" class="screen">
-  <div class="ending-inner">
-    <div class="ending-mark">✦</div>
-    <div class="eyebrow">THANK YOU FOR THIS YEAR</div>
-    <div class="ending-title">
-      선생님과 함께한<br>
-      2026년을 기억하겠습니다.
-    </div>
-    <p class="ending-message" id="endingMessage">
-      함께해 주셔서 고맙습니다.
-      선생님의 하루하루에 따뜻한 순간이
-      가득하기를 바랍니다.
-    </p>
-    <button class="primary-btn" id="replayBtn">편지 다시 보기</button>
-    <div class="signature">WITH LOVE, 2026</div>
-  </div>
+ <div class="ending-inner">
+  <div style="font-size:30px;color:var(--gold);margin-bottom:20px">✦</div>
+  <div class="kicker">THANK YOU FOR THIS YEAR</div>
+  <h1 class="ending-title">선생님과 함께한<br>2026년을 기억하겠습니다.</h1>
+  <p id="endingMessage" class="ending-message">함께해 주셔서 고맙습니다.</p>
+  <button class="primary" id="replayBtn">편지 다시 보기</button>
+  <div class="signature">WITH LOVE, 2026</div>
+ </div>
 </section>
 
-<!-- 관리자 화면 -->
-<section id="admin" class="screen">
-  <div class="admin-inner">
-    <div class="eyebrow">TEACHER RECAP · MANAGEMENT</div>
-    <h2 class="admin-heading">선생님별 전달 링크</h2>
-    <p class="admin-desc">
-      등록된 선생님들의 개인 감상 페이지를 확인하고 링크를 복사할 수 있습니다.
-      <br>링크를 전달하기 전에 반드시 실제 페이지를 확인해 주세요.
-    </p>
-    <div class="admin-list" id="adminList"></div>
-    <button class="admin-back" id="adminHomeBtn">처음 화면으로 돌아가기</button>
-  </div>
-</section>
-
-<div id="lightbox">
-  <button class="lightbox-close" id="closeLightbox" aria-label="닫기">×</button>
-  <img id="lightboxImage" alt="편지 확대 이미지">
+<div id="lightbox" class="lightbox">
+ <button id="closeLightbox" aria-label="닫기">×</button>
+ <img id="lightboxImage" alt="편지 확대 이미지">
 </div>
-<div class="toast" id="toast"></div>
+<div id="toast" class="toast"></div>
+
+<!-- 사진 선택 input -->
+<input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple class="hidden">
 
 <script>
-const CONFIG_URL = "./data/teachers.json";
-
-let teachers = {};
+const $ = id => document.getElementById(id);
+let teachers = [];
+let activeTeacherId = null;
 let currentTeacher = null;
 let currentIndex = 0;
-let currentImages = [];
+let toastTimer = null;
 
-const $ = (id) => document.getElementById(id);
+function makeId(){
+ return "teacher" + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+}
 
-function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(screen => {
-    screen.classList.remove("active");
+function showToast(message){
+ $("toast").textContent = message;
+ $("toast").classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(()=>$("toast").classList.remove("show"),2300);
+}
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ $(id).classList.add("active");
+ window.scrollTo(0,0);
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function getTeacher(id){return teachers.find(t=>t.id===id)}
+
+function addTeacher(){
+ const name=$("teacherName").value.trim();
+ if(!name){showToast("선생님 이름을 입력해 주세요.");return}
+ const teacher={id:makeId(),name,images:[]};
+ teachers.push(teacher);
+ $("teacherName").value="";
+ renderAdmin();
+ showToast(name+" 등록 완료!");
+}
+
+function removeTeacher(id){
+ const t=getTeacher(id);
+ if(!t)return;
+ if(!confirm(t.name+" 선생님과 등록된 사진을 삭제할까요?"))return;
+ teachers=teachers.filter(x=>x.id!==id);
+ renderAdmin();
+ showToast("삭제했습니다.");
+}
+
+function addPhotos(id){
+ activeTeacherId=id;
+ $("photoInput").value="";
+ $("photoInput").click();
+}
+
+$("photoInput").addEventListener("change",event=>{
+ const files=Array.from(event.target.files||[]);
+ const teacher=getTeacher(activeTeacherId);
+ if(!teacher||!files.length)return;
+
+ const valid=files.filter(file=>
+  ["image/jpeg","image/png","image/webp"].includes(file.type)
+ );
+
+ if(!valid.length){showToast("JPG, PNG, WEBP 이미지를 선택해 주세요.");return}
+
+ valid.forEach(file=>{
+  teacher.images.push({
+   name:file.name,
+   file,
+   type:file.type
   });
-  $(id).classList.add("active");
-  window.scrollTo(0, 0);
+ });
+ renderAdmin();
+ showToast(valid.length+"장의 사진을 추가했습니다.");
+});
+
+function movePhoto(id,index,direction){
+ const t=getTeacher(id);
+ if(!t)return;
+ const target=index+direction;
+ if(target<0||target>=t.images.length)return;
+ [t.images[index],t.images[target]]=[t.images[target],t.images[index]];
+ renderAdmin();
 }
 
-function showToast(message) {
-  const toast = $("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
+function deletePhoto(id,index){
+ const t=getTeacher(id);
+ if(!t)return;
+ t.images.splice(index,1);
+ renderAdmin();
+ showToast("사진을 삭제했습니다.");
 }
 
-function getBasePath() {
-  return location.pathname.replace(/\/[^/]*$/, "/");
-}
+function renderAdmin(){
+ $("teacherCount").textContent=teachers.length+"명 등록";
+ const list=$("teacherList");
+ const links=$("previewLinks");
+ list.innerHTML="";
+ links.innerHTML="";
 
-function getImagePath(path) {
-  if (/^https?:\/\//i.test(path)) return path;
-  return getBasePath() + path.replace(/^\.?\//, "");
-}
+ if(!teachers.length){
+  list.innerHTML='<div class="empty">아직 등록된 선생님이 없습니다.<br>위에서 선생님을 먼저 추가해 주세요.</div>';
+  links.innerHTML='<div class="empty">선생님을 등록하면 미리보기 링크가 표시됩니다.</div>';
+  return;
+ }
 
-async function loadData() {
-  const response = await fetch(CONFIG_URL, { cache: "no-store" });
-  if (!response.ok) throw new Error("teachers.json 파일을 불러오지 못했습니다.");
-  teachers = await response.json();
-  if (!teachers || typeof teachers !== "object") {
-    throw new Error("teachers.json 형식을 확인해 주세요.");
+ teachers.forEach(t=>{
+  const card=document.createElement("div");
+  card.className="teacher-card";
+
+  const head=document.createElement("div");
+  head.className="teacher-head";
+
+  const info=document.createElement("div");
+  const name=document.createElement("div");
+  name.className="teacher-name";
+  name.textContent=t.name;
+  const meta=document.createElement("div");
+  meta.className="teacher-meta";
+  meta.textContent=t.images.length+"장의 편지 이미지";
+  info.append(name,meta);
+
+  const actions=document.createElement("div");
+  actions.className="teacher-actions";
+
+  const upload=document.createElement("button");
+  upload.className="btn small";
+  upload.textContent="+ 사진 추가";
+  upload.onclick=()=>addPhotos(t.id);
+
+  const remove=document.createElement("button");
+  remove.className="btn danger small";
+  remove.textContent="선생님 삭제";
+  remove.onclick=()=>removeTeacher(t.id);
+
+  actions.append(upload,remove);
+  head.append(info,actions);
+  card.append(head);
+
+  if(t.images.length){
+   const grid=document.createElement("div");
+   grid.className="thumb-grid";
+
+   t.images.forEach((photo,index)=>{
+    const item=document.createElement("div");
+    item.className="thumb";
+
+    const img=document.createElement("img");
+    img.alt="편지 "+(index+1);
+    img.src=URL.createObjectURL(photo.file);
+
+    const filename=document.createElement("div");
+    filename.className="thumb-name";
+    filename.textContent=(index+1)+". "+photo.name;
+
+    const controls=document.createElement("div");
+    controls.className="thumb-buttons";
+
+    const left=document.createElement("button");
+    left.textContent="←";
+    left.disabled=index===0;
+    left.title="앞으로 이동";
+    left.onclick=()=>movePhoto(t.id,index,-1);
+
+    const right=document.createElement("button");
+    right.textContent="→";
+    right.disabled=index===t.images.length-1;
+    right.title="뒤로 이동";
+    right.onclick=()=>movePhoto(t.id,index,1);
+
+    const del=document.createElement("button");
+    del.textContent="삭제";
+    del.onclick=()=>deletePhoto(t.id,index);
+
+    controls.append(left,right,del);
+    item.append(img,filename,controls);
+    grid.append(item);
+   });
+   card.append(grid);
+  }else{
+   const empty=document.createElement("div");
+   empty.className="empty";
+   empty.style.marginTop="15px";
+   empty.textContent="아직 등록된 사진이 없습니다. '+ 사진 추가'를 눌러 주세요.";
+   card.append(empty);
   }
-}
+  list.append(card);
 
-function getTeacherCode() {
-  return new URLSearchParams(location.search).get("to");
-}
+  const linkCard=document.createElement("div");
+  linkCard.className="teacher-card";
+  const url=new URL(location.href);
+  url.search="";
+  url.hash="";
+  url.searchParams.set("to",t.id);
 
-function showError(message) {
-  document.body.innerHTML = `
-    <div class="error-box">
-      <strong>페이지를 열 수 없습니다.</strong><br>
-      ${escapeHTML(message)}<br><br>
-      주소와 이미지 파일 경로, teachers.json 내용을 확인해 주세요.
-    </div>`;
-}
+  const linkInfo=document.createElement("div");
+  linkInfo.innerHTML="<strong>"+escapeHTML(t.name)+"</strong><div class='teacher-meta'>"+t.images.length+"장의 이미지 · 개인 감상 페이지</div>";
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-function openTeacher(code) {
-  const teacher = teachers[code];
-  if (!teacher) {
-    showError("등록되지 않은 선생님 코드입니다. 주소의 ?to= 값을 확인해 주세요.");
-    return;
-  }
-
-  if (!Array.isArray(teacher.images) || teacher.images.length === 0) {
-    showError("이 선생님에게 등록된 편지 이미지가 없습니다.");
-    return;
-  }
-
-  currentTeacher = teacher;
-  currentImages = teacher.images;
-  currentIndex = 0;
-
-  $("introName").textContent = teacher.name || "선생님";
-  $("introMessage").textContent =
-    teacher.intro || "한 해 동안 함께해 주셔서 감사합니다.\n선생님께 전하고 싶은 마음을 모았습니다.";
-
-  $("endingMessage").textContent =
-    teacher.ending || "함께해 주셔서 고맙습니다.\n선생님의 하루하루에 따뜻한 순간이 가득하기를 바랍니다.";
-
-  showScreen("intro");
-}
-
-function renderSlide() {
-  const imagePath = getImagePath(currentImages[currentIndex]);
-  const image = $("letterImage");
-
-  image.style.opacity = "0";
-  image.onload = () => {
-    image.style.opacity = "1";
+  const linkActions=document.createElement("div");
+  linkActions.className="row";
+  const open=document.createElement("button");
+  open.className="btn secondary small";
+  open.textContent="미리보기";
+  open.onclick=()=>{
+   if(!t.images.length){showToast("먼저 사진을 등록해 주세요.");return}
+   openTeacher(t);
   };
-  image.onerror = () => {
-    showError("이미지를 찾을 수 없습니다: " + currentImages[currentIndex]);
+  const copy=document.createElement("button");
+  copy.className="btn secondary small";
+  copy.textContent="링크 복사";
+  copy.onclick=()=>copyLink(url.href);
+  linkActions.append(open,copy);
+  linkCard.append(linkInfo,linkActions);
+  links.append(linkCard);
+ });
+}
+
+async function copyLink(url){
+ try{
+  await navigator.clipboard.writeText(url);
+  showToast("링크를 복사했습니다.");
+ }catch{
+  prompt("아래 링크를 복사해 주세요.",url);
+ }
+}
+
+async function exportZip(){
+ if(!teachers.length){showToast("먼저 선생님을 등록해 주세요.");return}
+ const total=teachers.reduce((sum,t)=>sum+t.images.length,0);
+ if(!total){showToast("편지 이미지를 먼저 추가해 주세요.");return}
+ if(typeof JSZip==="undefined"){showToast("ZIP 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.");return}
+
+ const button=$("exportZip");
+ button.disabled=true;
+ button.textContent="ZIP 파일 만드는 중...";
+ $("exportStatus").textContent="사진 "+total+"장을 정리하고 있습니다.";
+
+ try{
+  const zip=new JSZip();
+  const imageRoot=zip.folder("images");
+  const data={};
+
+  for(let i=0;i<teachers.length;i++){
+   const t=teachers[i];
+   const folder=imageRoot.folder(t.id);
+   const imagePaths=[];
+
+   for(let j=0;j<t.images.length;j++){
+    const photo=t.images[j];
+    const ext=photo.type==="image/png"?"png":
+              photo.type==="image/webp"?"webp":"jpg";
+    const filename=String(j+1).padStart(2,"0")+"."+ext;
+    folder.file(filename,photo.file);
+    imagePaths.push("images/"+t.id+"/"+filename);
+   }
+
+   data[t.id]={
+    name:t.name,
+    intro:"한 해 동안 함께해 주셔서 감사합니다.\n선생님께 전하고 싶은 마음을 모았습니다.",
+    caption:"A little letter for you",
+    ending:"함께해 주셔서 고맙습니다.\n선생님의 하루하루에 따뜻한 순간이 가득하기를 바랍니다.",
+    images:imagePaths
+   };
+  }
+
+  zip.folder("data").file("teachers.json",JSON.stringify(data,null,2));
+  zip.file("UPLOAD_GUIDE.txt",
+`TEACHER RECAP 2026 - 업로드 안내
+
+1. ZIP 압축을 풀어 주세요.
+2. images 폴더와 data 폴더를 기존 GitHub 저장소에 업로드해 주세요.
+3. 기존 index.html 파일은 유지해 주세요.
+4. GitHub Pages가 배포되면 아래 주소 형식으로 접속합니다.
+
+관리자 페이지:
+https://계정명.github.io/저장소이름/?admin=1
+
+개인 페이지:
+https://계정명.github.io/저장소이름/?to=선생님코드
+
+주의:
+GitHub Pages에 올라간 사진과 페이지는 공개됩니다.
+개인 링크는 접근 권한을 제한하지 않습니다.
+`);
+
+  const blob=await zip.generateAsync({type:"blob"});
+  const objectURL=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=objectURL;
+  a.download="teacher-recap-2026-upload.zip";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(objectURL),3000);
+  $("exportStatus").textContent="완료! ZIP 파일을 내려받았습니다. 압축을 풀고 GitHub에 업로드해 주세요.";
+  showToast("ZIP 파일 생성 완료!");
+ }catch(error){
+  console.error(error);
+  $("exportStatus").textContent="파일을 만드는 중 오류가 발생했습니다: "+error.message;
+  showToast("ZIP 생성에 실패했습니다.");
+ }finally{
+  button.disabled=false;
+  button.textContent="↓　GitHub 업로드용 ZIP 만들기";
+ }
+}
+
+function openTeacher(t){
+ if(!t||!t.images.length){showToast("등록된 사진이 없습니다.");return}
+ currentTeacher=t;
+ currentIndex=0;
+ $("introName").textContent=t.name;
+ $("introMessage").textContent="한 해 동안 함께해 주셔서 감사합니다.\n선생님께 전하고 싶은 마음을 모았습니다.";
+ $("endingMessage").textContent="함께해 주셔서 고맙습니다.\n선생님의 하루하루에 따뜻한 순간이 가득하기를 바랍니다.";
+ showScreen("intro");
+}
+
+function renderSlide(){
+ const photo=currentTeacher.images[currentIndex];
+ const img=$("letterImage");
+ img.src=URL.createObjectURL(photo.file);
+ img.alt=currentTeacher.name+"께 전하는 편지 "+(currentIndex+1);
+ $("counter").textContent=String(currentIndex+1).padStart(2,"0")+" / "+String(currentTeacher.images.length).padStart(2,"0");
+ $("progressFill").style.width=((currentIndex+1)/currentTeacher.images.length*100)+"%";
+ $("prevBtn").disabled=currentIndex===0;
+ $("nextBtn").textContent=currentIndex===currentTeacher.images.length-1?"✓":"→";
+}
+
+function nextSlide(){
+ if(currentIndex<currentTeacher.images.length-1){currentIndex++;renderSlide()}
+ else showScreen("ending");
+}
+function prevSlide(){if(currentIndex>0){currentIndex--;renderSlide()}}
+
+function openLightbox(){
+ $("lightboxImage").src=$("letterImage").src;
+ $("lightbox").classList.add("open");
+}
+function closeLightbox(){$("lightbox").classList.remove("open")}
+
+function downloadCurrent(){
+ const photo=currentTeacher.images[currentIndex];
+ const url=URL.createObjectURL(photo.file);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=photo.name;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+$("addTeacher").addEventListener("click",addTeacher);
+$("teacherName").addEventListener("keydown",e=>{if(e.key==="Enter")addTeacher()});
+$("exportZip").addEventListener("click",exportZip);
+$("startBtn").addEventListener("click",()=>{currentIndex=0;showScreen("viewer");renderSlide()});
+$("prevBtn").addEventListener("click",prevSlide);
+$("nextBtn").addEventListener("click",nextSlide);
+$("zoomBtn").addEventListener("click",openLightbox);
+$("letterImage").addEventListener("click",openLightbox);
+$("downloadBtn").addEventListener("click",downloadCurrent);
+$("closeLightbox").addEventListener("click",closeLightbox);
+$("lightbox").addEventListener("click",e=>{if(e.target===$("lightbox"))closeLightbox()});
+$("replayBtn").addEventListener("click",()=>{currentIndex=0;showScreen("viewer");renderSlide()});
+
+document.addEventListener("keydown",e=>{
+ if($("lightbox").classList.contains("open")){if(e.key==="Escape")closeLightbox();return}
+ if(!$("viewer").classList.contains("active"))return;
+ if(e.key==="ArrowRight")nextSlide();
+ if(e.key==="ArrowLeft")prevSlide();
+ if(e.key==="Escape")showScreen("intro");
+});
+
+let touchX=0,touchY=0;
+$("viewer").addEventListener("touchstart",e=>{
+ touchX=e.changedTouches[0].clientX;
+ touchY=e.changedTouches[0].clientY;
+},{passive:true});
+$("viewer").addEventListener("touchend",e=>{
+ const dx=e.changedTouches[0].clientX-touchX;
+ const dy=e.changedTouches[0].clientY-touchY;
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2){
+  if(dx<0)nextSlide();else prevSlide();
+ }
+},{passive:true});
+
+async function init(){
+ const params=new URLSearchParams(location.search);
+ const code=params.get("to");
+
+ if(!code){
+  showScreen("admin");
+  renderAdmin();
+  return;
+ }
+
+ try{
+  const response=await fetch("./data/teachers.json",{cache:"no-store"});
+  if(!response.ok)throw new Error();
+  const data=await response.json();
+  const teacher=data[code];
+  if(!teacher)throw new Error();
+
+  currentTeacher={
+   name:teacher.name,
+   images:teacher.images.map(path=>({name:path.split("/").pop(),url:new URL(path,location.href).href}))
   };
 
-  image.src = imagePath;
-  image.alt = `${currentTeacher.name || "선생님"}께 전하는 편지 ${currentIndex + 1}`;
+  if(!currentTeacher.images.length)throw new Error();
 
-  const total = currentImages.length;
-  $("counter").textContent =
-    `${String(currentIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-
-  $("progressFill").style.width = `${((currentIndex + 1) / total) * 100}%`;
-  $("prevBtn").disabled = currentIndex === 0;
-  $("nextBtn").disabled = false;
-
-  $("photoCaption").textContent =
-    currentTeacher.caption || "A little letter for you";
-
-  $("nextBtn").textContent = currentIndex === total - 1 ? "✓" : "→";
-  $("nextBtn").setAttribute(
-    "aria-label",
-    currentIndex === total - 1 ? "마지막 화면" : "다음 편지"
-  );
-
-  const frame = $("photoFrame");
-  frame.style.animation = "none";
-  void frame.offsetWidth;
-  frame.style.animation = "photoIn .45s ease both";
-}
-
-function nextSlide() {
-  if (currentIndex < currentImages.length - 1) {
-    currentIndex++;
-    renderSlide();
-  } else {
-    showScreen("ending");
-  }
-}
-
-function prevSlide() {
-  if (currentIndex > 0) {
-    currentIndex--;
-    renderSlide();
-  }
-}
-
-function openLightbox() {
-  $("lightboxImage").src = getImagePath(currentImages[currentIndex]);
-  $("lightbox").classList.add("open");
-}
-
-function closeLightbox() {
-  $("lightbox").classList.remove("open");
-}
-
-async function downloadImage() {
-  const path = getImagePath(currentImages[currentIndex]);
-  const filename = path.split("/").pop() || "letter.jpg";
-
-  try {
-    const response = await fetch(path);
-    if (!response.ok) throw new Error("다운로드 실패");
-    const blob = await response.blob();
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-    showToast("이미지 저장을 시작했습니다.");
-  } catch (error) {
-    // 브라우저 정책 등에 따라 새 탭에서 원본을 열어 저장할 수 있도록 처리
-    window.open(path, "_blank", "noopener");
-    showToast("이미지를 새 창에서 열었습니다. 길게 눌러 저장해 주세요.");
-  }
-}
-
-function renderAdmin() {
-  const list = $("adminList");
-  list.innerHTML = "";
-
-  const codes = Object.keys(teachers);
-
-  if (!codes.length) {
-    list.textContent = "등록된 선생님이 없습니다.";
-    return;
-  }
-
-  codes.forEach(code => {
-    const teacher = teachers[code];
-    const card = document.createElement("div");
-    card.className = "admin-card";
-
-    const info = document.createElement("div");
-    const name = document.createElement("strong");
-    name.textContent = teacher.name || code;
-    const detail = document.createElement("small");
-    detail.textContent = `${teacher.images?.length || 0}장의 편지 이미지 · 코드 ${code}`;
-    info.append(name, detail);
-
-    const actions = document.createElement("div");
-    actions.className = "admin-actions";
-
-    const url = new URL(location.href);
-    url.search = "";
-    url.hash = "";
-    url.searchParams.set("to", code);
-
-    const openButton = document.createElement("button");
-    openButton.className = "admin-btn";
-    openButton.textContent = "페이지 열기";
-    openButton.addEventListener("click", () => window.open(url.href, "_blank"));
-
-    const copyButton = document.createElement("button");
-    copyButton.className = "admin-btn";
-    copyButton.textContent = "링크 복사";
-    copyButton.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(url.href);
-        showToast(`${teacher.name || code} 링크를 복사했습니다.`);
-      } catch {
-        window.prompt("아래 링크를 복사해 주세요.", url.href);
-      }
-    });
-
-    actions.append(openButton, copyButton);
-    card.append(info, actions);
-    list.append(card);
-  });
-}
-
-$("startBtn").addEventListener("click", () => {
-  currentIndex = 0;
-  showScreen("viewer");
-  renderSlide();
-});
-
-$("prevBtn").addEventListener("click", prevSlide);
-$("nextBtn").addEventListener("click", nextSlide);
-$("zoomBtn").addEventListener("click", openLightbox);
-$("letterImage").addEventListener("click", openLightbox);
-$("downloadBtn").addEventListener("click", downloadImage);
-$("closeLightbox").addEventListener("click", closeLightbox);
-$("lightbox").addEventListener("click", event => {
-  if (event.target === $("lightbox")) closeLightbox();
-});
-
-$("replayBtn").addEventListener("click", () => {
-  currentIndex = 0;
-  showScreen("viewer");
-  renderSlide();
-});
-
-$("adminHomeBtn").addEventListener("click", () => {
-  history.replaceState(null, "", location.pathname);
+  $("introName").textContent=currentTeacher.name;
+  $("introMessage").textContent=teacher.intro||"한 해 동안 함께해 주셔서 감사합니다.";
+  $("endingMessage").textContent=teacher.ending||"함께해 주셔서 고맙습니다.";
   showScreen("intro");
-});
-
-document.addEventListener("keydown", event => {
-  if ($("lightbox").classList.contains("open")) {
-    if (event.key === "Escape") closeLightbox();
-    return;
-  }
-
-  if (!$("viewer").classList.contains("active")) return;
-  if (event.key === "ArrowRight") nextSlide();
-  if (event.key === "ArrowLeft") prevSlide();
-  if (event.key === "Escape") showScreen("intro");
-});
-
-// 모바일 좌우 스와이프
-let touchStartX = 0;
-let touchStartY = 0;
-
-$("viewer").addEventListener("touchstart", event => {
-  touchStartX = event.changedTouches[0].clientX;
-  touchStartY = event.changedTouches[0].clientY;
-}, { passive: true });
-
-$("viewer").addEventListener("touchend", event => {
-  const deltaX = event.changedTouches[0].clientX - touchStartX;
-  const deltaY = event.changedTouches[0].clientY - touchStartY;
-
-  if (Math.abs(deltaX) > 55 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
-    if (deltaX < 0) nextSlide();
-    else prevSlide();
-  }
-}, { passive: true });
-
-async function init() {
-  try {
-    await loadData();
-
-    const params = new URLSearchParams(location.search);
-
-    if (params.get("admin") === "1") {
-      renderAdmin();
-      showScreen("admin");
-      return;
-    }
-
-    const code = getTeacherCode();
-
-    if (!code) {
-      showError("선생님별 감상 링크를 통해 접속해 주세요. 예: ?to=teacher001");
-      return;
-    }
-
-    openTeacher(code);
-  } catch (error) {
-    showError(error.message || "데이터를 불러오는 중 문제가 발생했습니다.");
-  }
+ }catch{
+  document.body.innerHTML="<main style='max-width:550px;margin:15vh auto;padding:25px;font-family:sans-serif;line-height:2;color:#514b40'><h2>편지를 찾을 수 없습니다.</h2><p>주소가 정확한지, GitHub에 사진과 설정 파일이 업로드되었는지 확인해 주세요.</p></main>";
+ }
 }
+
+// 공개 페이지에서는 서버에 올라간 이미지 경로를 사용하도록 감상 함수를 교체
+const originalRenderSlide=renderSlide;
+renderSlide=function(){
+ const photo=currentTeacher.images[currentIndex];
+ const img=$("letterImage");
+ img.src=photo.url||URL.createObjectURL(photo.file);
+ img.alt=currentTeacher.name+"께 전하는 편지 "+(currentIndex+1);
+ $("counter").textContent=String(currentIndex+1).padStart(2,"0")+" / "+String(currentTeacher.images.length).padStart(2,"0");
+ $("progressFill").style.width=((currentIndex+1)/currentTeacher.images.length*100)+"%";
+ $("prevBtn").disabled=currentIndex===0;
+ $("nextBtn").textContent=currentIndex===currentTeacher.images.length-1?"✓":"→";
+};
+
+downloadCurrent=function(){
+ const photo=currentTeacher.images[currentIndex];
+ if(photo.url){
+  const a=document.createElement("a");
+  a.href=photo.url;
+  a.download=photo.name;
+  a.target="_blank";
+  a.click();
+ }else{
+  const url=URL.createObjectURL(photo.file);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=photo.name;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+ }
+};
 
 init();
 </script>
