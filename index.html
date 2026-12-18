@@ -630,69 +630,85 @@ $("viewer").addEventListener("touchend",e=>{
  }
 },{passive:true});
 
-async function init(){
- const params=new URLSearchParams(location.search);
- const code=params.get("to");
+async function init() {
+  const params = new URLSearchParams(window.location.search);
+  const teacherId = params.get("to");
+  const isAdmin = params.get("admin") === "1";
 
- if(!code){
-  showScreen("admin");
-  renderAdmin();
-  return;
- }
+  // 1. 선생님 개인 편지 페이지
+  if (teacherId) {
+    document.body.innerHTML = `
+      <main id="app">
+        <div class="loading">
+          편지를 불러오고 있어요...
+        </div>
+      </main>
+    `;
 
- try{
-  const response=await fetch("./data/teachers.json",{cache:"no-store"});
-  if(!response.ok)throw new Error();
-  const data=await response.json();
-  const teacher=data[code];
-  if(!teacher)throw new Error();
+    try {
+      const response = await fetch("./data/teachers.json");
 
-  currentTeacher={
-   name:teacher.name,
-   images:teacher.images.map(path=>({name:path.split("/").pop(),url:new URL(path,location.href).href}))
-  };
+      if (!response.ok) {
+        throw new Error("편지 자료를 불러오지 못했습니다.");
+      }
 
-  if(!currentTeacher.images.length)throw new Error();
+      const data = await response.json();
+      const teacher = data.teachers.find(
+        t => t.id === teacherId
+      );
 
-  $("introName").textContent=currentTeacher.name;
-  $("introMessage").textContent=teacher.intro||"한 해 동안 함께해 주셔서 감사합니다.";
-  $("endingMessage").textContent=teacher.ending||"함께해 주셔서 고맙습니다.";
-  showScreen("intro");
- }catch{
-  document.body.innerHTML="<main style='max-width:550px;margin:15vh auto;padding:25px;font-family:sans-serif;line-height:2;color:#514b40'><h2>편지를 찾을 수 없습니다.</h2><p>주소가 정확한지, GitHub에 사진과 설정 파일이 업로드되었는지 확인해 주세요.</p></main>";
- }
+      if (!teacher) {
+        document.body.innerHTML = `
+          <main style="text-align:center;padding:80px 20px;">
+            <h2>편지를 찾을 수 없습니다.</h2>
+            <p>전달받은 주소를 다시 확인해 주세요.</p>
+          </main>
+        `;
+        return;
+      }
+
+      openTeacher(teacher);
+      return;
+
+    } catch (error) {
+      document.body.innerHTML = `
+        <main style="text-align:center;padding:80px 20px;">
+          <h2>편지를 불러오지 못했습니다.</h2>
+          <p>잠시 후 다시 접속해 주세요.</p>
+        </main>
+      `;
+      return;
+    }
+  }
+
+  // 2. 관리자 페이지
+  if (isAdmin) {
+    renderAdmin();
+    return;
+  }
+
+  // 3. 기본 접속 안내 페이지
+  document.body.innerHTML = `
+    <main style="
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:24px;
+      background:#f4efe5;
+      color:#514638;
+      font-family:serif;
+    ">
+      <div>
+        <h1 style="font-size:32px;">
+          TEACHER RECAP 2026
+        </h1>
+        <p>선생님께 전달된 개인 링크로 접속해 주세요.</p>
+      </div>
+    </main>
+  `;
 }
-
-// 공개 페이지에서는 서버에 올라간 이미지 경로를 사용하도록 감상 함수를 교체
-const originalRenderSlide=renderSlide;
-renderSlide=function(){
- const photo=currentTeacher.images[currentIndex];
- const img=$("letterImage");
- img.src=photo.url||URL.createObjectURL(photo.file);
- img.alt=currentTeacher.name+"께 전하는 편지 "+(currentIndex+1);
- $("counter").textContent=String(currentIndex+1).padStart(2,"0")+" / "+String(currentTeacher.images.length).padStart(2,"0");
- $("progressFill").style.width=((currentIndex+1)/currentTeacher.images.length*100)+"%";
- $("prevBtn").disabled=currentIndex===0;
- $("nextBtn").textContent=currentIndex===currentTeacher.images.length-1?"✓":"→";
-};
-
-downloadCurrent=function(){
- const photo=currentTeacher.images[currentIndex];
- if(photo.url){
-  const a=document.createElement("a");
-  a.href=photo.url;
-  a.download=photo.name;
-  a.target="_blank";
-  a.click();
- }else{
-  const url=URL.createObjectURL(photo.file);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download=photo.name;
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
- }
-};
 
 init();
 </script>
