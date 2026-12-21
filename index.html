@@ -168,7 +168,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
     <h2 class="panel-title" style="margin:0">03. GitHub에 등록된 선생님 명단</h2>
     <span id="publishedTeacherCount" class="teacher-meta">불러오는 중...</span>
    </div>
-   <p class="subheading" style="margin:12px 0 15px">GitHub에 이미 업로드된 명단을 자동으로 불러옵니다. 여기에서 개인 페이지를 열거나 링크를 복사할 수 있습니다.</p>
+   <p class="subheading" style="margin:12px 0 15px">기존 선생님에게도 사진을 추가하거나 순서를 관리할 수 있습니다. 추가한 사진은 기존 사진 뒤에 이어집니다.</p>
    <div id="publishedTeacherStatus" class="status" aria-live="polite">명단을 불러오고 있습니다.</div>
    <div id="publishedTeacherList" class="teacher-list">
     <div class="empty">GitHub에 등록된 선생님 명단을 확인하고 있습니다.</div>
@@ -178,7 +178,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 
   <section class="panel">
    <h2 class="panel-title">04. 전체 자료 내보내기</h2>
-   <p class="subheading" style="margin-bottom:15px">기존에 GitHub에 등록된 선생님 자료와 이번에 새로 작업한 자료를 함께 ZIP으로 만듭니다.</p>
+   <p class="subheading" style="margin-bottom:15px">기존 사진을 유지하면서 새로 추가한 사진까지 함께 ZIP으로 만듭니다.</p>
    <button class="btn" id="exportZip" style="width:100%">↓　전체 자료 GitHub 업로드용 ZIP 만들기</button>
    <div id="exportStatus" class="status"></div>
    <div class="notice">기존 선생님의 사진도 ZIP에 포함해 기존 명단과 사진이 사라지지 않도록 합니다. 기존 저장소의 index.html은 그대로 사용합니다.</div>
@@ -309,6 +309,27 @@ function removeTeacher(id){
  showToast("삭제했습니다.");
 }
 
+function editPublishedTeacher(id){
+ let teacher=getTeacher(id);
+ if(!teacher){
+  const original=publishedTeachers.find(item=>item.id===id);
+  if(!original){showToast("선생님 정보를 찾을 수 없습니다.");return}
+  teacher={
+   id:original.id,
+   name:original.name || "선생님",
+   baseRecord:{...original},
+   images:(Array.isArray(original.images)?original.images:[]).map((item,index)=>{
+    const path=getPublishedImagePath(item);
+    const name=(item && typeof item==="object" && item.name) || path.split("/").pop() || `letter-${index+1}.jpg`;
+    return {name, path, url:path?new URL(path,document.baseURI).href:""};
+   }).filter(photo=>photo.path)
+  };
+  teachers.push(teacher);
+ }
+ renderAdmin();
+ addPhotos(id);
+}
+
 function addPhotos(id){
  activeTeacherId=id;
  $("photoInput").value="";
@@ -426,6 +447,10 @@ function renderPublishedTeachers(){
   info.append(name, meta);
   const actions = document.createElement("div");
   actions.className = "teacher-actions";
+  const add = document.createElement("button");
+  add.className = "btn small";
+  add.textContent = "+ 사진 추가 / 관리";
+  add.onclick = ()=>editPublishedTeacher(t.id);
   const preview = document.createElement("button");
   preview.className = "btn secondary small";
   preview.textContent = "개인 페이지 열기";
@@ -434,7 +459,7 @@ function renderPublishedTeachers(){
   copy.className = "btn secondary small";
   copy.textContent = "링크 복사";
   copy.onclick = ()=>copyLink(getPublishedPageUrl(t.id));
-  actions.append(preview, copy);
+  actions.append(add, preview, copy);
   head.append(info, actions);
   card.append(head);
   list.append(card);
@@ -497,7 +522,8 @@ function renderAdmin(){
 
     const img=document.createElement("img");
     img.alt="편지 "+(index+1);
-    img.src=URL.createObjectURL(photo.file);
+    if(photo.file) img.src=URL.createObjectURL(photo.file);
+    else if(photo.url) img.src=photo.url;
 
     const filename=document.createElement("div");
     filename.className="thumb-name";
@@ -613,25 +639,43 @@ async function exportZip(){
    delete data[t.id].id;
   }
 
-  // 이번 관리자 화면에서 새로 등록한 선생님 자료를 추가합니다.
+  // 새 선생님 또는 기존 선생님의 추가 사진을 반영합니다.
   for(let i=0;i<teachers.length;i++){
    const t=teachers[i];
    const imagePaths=[];
+   const occupiedPaths=new Set(t.images.filter(photo=>photo.path).map(photo=>photo.path));
    for(let j=0;j<t.images.length;j++){
     const photo=t.images[j];
-    const ext=photo.type==="image/png"?"png":photo.type==="image/webp"?"webp":"jpg";
-    const filename=String(j+1).padStart(2,"0")+"."+ext;
-    const path="images/"+t.id+"/"+filename;
-    zip.file(path, photo.file);
-    imagePaths.push(path);
+    if(photo.file){
+     const ext=photo.type==="image/png"?"png":photo.type==="image/webp"?"webp":"jpg";
+     let serial=j+1;
+     let path="";
+     do{
+      const filename=String(serial).padStart(2,"0")+"."+ext;
+      path="images/"+t.id+"/"+filename;
+      serial++;
+     }while(occupiedPaths.has(path));
+     occupiedPaths.add(path);
+     zip.file(path, photo.file);
+     imagePaths.push(path);
+    }else if(photo.path){
+     const path=photo.path;
+     const response=await fetch(new URL(path,document.baseURI).href,{cache:"no-store"});
+     if(!response.ok) throw new Error("기존 사진을 가져오지 못했습니다: "+path);
+     zip.file(path,await response.blob());
+     imagePaths.push(path);
+    }
    }
+   const original=t.baseRecord || data[t.id] || {};
    data[t.id]={
+    ...original,
     name:t.name,
-    intro:"한 해 동안 함께해 주셔서 감사합니다.\n선생님께 전하고 싶은 마음을 모았습니다.",
-    caption:"A little letter for you",
-    ending:"함께해 주셔서 고맙습니다.\n선생님의 하루하루에 따뜻한 순간이 가득하기를 바랍니다.",
+    intro:original.intro || "한 해 동안 함께해 주셔서 감사합니다.\n선생님께 전하고 싶은 마음을 모았습니다.",
+    caption:original.caption || "A little letter for you",
+    ending:original.ending || "함께해 주셔서 고맙습니다.\n선생님의 하루하루에 따뜻한 순간이 가득하기를 바랍니다.",
     images:imagePaths
    };
+   delete data[t.id].id;
   }
 
   zip.folder("data").file("teachers.json",JSON.stringify(data,null,2));
