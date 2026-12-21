@@ -164,18 +164,31 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
   </section>
 
   <section class="panel">
-   <h2 class="panel-title">03. 전체 자료 내보내기</h2>
-   <p class="subheading" style="margin-bottom:15px">등록한 선생님 정보와 사진을 GitHub 업로드용 ZIP 파일로 만듭니다.</p>
-   <button class="btn" id="exportZip" style="width:100%">↓　GitHub 업로드용 ZIP 만들기</button>
-   <div id="exportStatus" class="status"></div>
-   <div class="notice">ZIP 파일에는 data/teachers.json과 선생님별 images 폴더가 들어갑니다. 기존 저장소의 index.html은 그대로 사용합니다.</div>
+   <div class="between">
+    <h2 class="panel-title" style="margin:0">03. GitHub에 등록된 선생님 명단</h2>
+    <span id="publishedTeacherCount" class="teacher-meta">불러오는 중...</span>
+   </div>
+   <p class="subheading" style="margin:12px 0 15px">GitHub에 이미 업로드된 명단을 자동으로 불러옵니다. 여기에서 개인 페이지를 열거나 링크를 복사할 수 있습니다.</p>
+   <div id="publishedTeacherStatus" class="status" aria-live="polite">명단을 불러오고 있습니다.</div>
+   <div id="publishedTeacherList" class="teacher-list">
+    <div class="empty">GitHub에 등록된 선생님 명단을 확인하고 있습니다.</div>
+   </div>
+   <div class="notice">이 명단은 GitHub의 data/teachers.json을 읽어 표시합니다. 새로 등록한 선생님은 ZIP을 만들어 GitHub에 업로드한 뒤 새로고침하면 이 목록에 나타납니다.</div>
   </section>
 
   <section class="panel">
-   <h2 class="panel-title">04. 감상 페이지 미리보기</h2>
-   <p class="subheading" style="margin-bottom:15px">등록한 선생님의 페이지를 미리 확인할 수 있습니다.</p>
+   <h2 class="panel-title">04. 전체 자료 내보내기</h2>
+   <p class="subheading" style="margin-bottom:15px">기존에 GitHub에 등록된 선생님 자료와 이번에 새로 작업한 자료를 함께 ZIP으로 만듭니다.</p>
+   <button class="btn" id="exportZip" style="width:100%">↓　전체 자료 GitHub 업로드용 ZIP 만들기</button>
+   <div id="exportStatus" class="status"></div>
+   <div class="notice">기존 선생님의 사진도 ZIP에 포함해 기존 명단과 사진이 사라지지 않도록 합니다. 기존 저장소의 index.html은 그대로 사용합니다.</div>
+  </section>
+
+  <section class="panel">
+   <h2 class="panel-title">05. 새로 작업한 선생님 미리보기</h2>
+   <p class="subheading" style="margin-bottom:15px">현재 브라우저에서 새로 등록하고 있는 선생님의 페이지를 미리 확인합니다.</p>
    <div id="previewLinks" class="teacher-list">
-    <div class="empty">선생님을 등록하면 미리보기 링크가 표시됩니다.</div>
+    <div class="empty">새 선생님을 등록하면 미리보기 링크가 표시됩니다.</div>
    </div>
   </section>
 
@@ -244,6 +257,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 <script>
 const $ = id => document.getElementById(id);
 let teachers = [];
+// GitHub에 이미 배포된 선생님 데이터(관리자 화면에서 자동으로 읽음)
+let publishedTeachers = [];
+let publishedLoadError = "";
 let activeTeacherId = null;
 let currentTeacher = null;
 let currentIndex = 0;
@@ -336,6 +352,93 @@ function deletePhoto(id,index){
  t.images.splice(index,1);
  renderAdmin();
  showToast("사진을 삭제했습니다.");
+}
+
+function getPublishedImagePath(item){
+ if(typeof item === "string") return item;
+ if(item && typeof item === "object") return item.url || item.path || "";
+ return "";
+}
+
+function getPublishedImageCount(record){
+ return Array.isArray(record && record.images) ? record.images.length : 0;
+}
+
+function getPublishedPageUrl(id){
+ const url = new URL(location.href);
+ url.search = "";
+ url.hash = "";
+ url.searchParams.set("to", id);
+ return url.href;
+}
+
+async function loadPublishedTeachers(){
+ const status = $("publishedTeacherStatus");
+ const count = $("publishedTeacherCount");
+ status.textContent = "GitHub에 등록된 명단을 불러오고 있습니다.";
+ try{
+  const dataUrl = new URL("data/teachers.json", document.baseURI);
+  const response = await fetch(dataUrl.href, { cache: "no-store" });
+  if(!response.ok) throw new Error("data/teachers.json 파일을 찾을 수 없습니다. 먼저 관리자 ZIP의 data 폴더를 GitHub에 업로드해 주세요.");
+  const data = await response.json();
+  if(Array.isArray(data.teachers)){
+   publishedTeachers = data.teachers.filter(t => t && t.id).map(t => ({ id:t.id, ...t }));
+  }else if(data && typeof data === "object"){
+   publishedTeachers = Object.entries(data).filter(([id, record]) => record && typeof record === "object").map(([id, record]) => ({ id, ...record }));
+  }else{
+   throw new Error("teachers.json의 데이터 형식을 확인해 주세요.");
+  }
+  publishedLoadError = "";
+  count.textContent = publishedTeachers.length + "명 등록";
+  status.textContent = publishedTeachers.length ? "GitHub에 등록된 명단을 불러왔습니다." : "아직 GitHub에 등록된 선생님이 없습니다.";
+ }catch(error){
+  publishedTeachers = [];
+  publishedLoadError = error.message || "명단을 불러오지 못했습니다.";
+  count.textContent = "불러오기 실패";
+  status.textContent = publishedLoadError;
+ }
+ renderPublishedTeachers();
+}
+
+function renderPublishedTeachers(){
+ const list = $("publishedTeacherList");
+ if(!list) return;
+ list.innerHTML = "";
+ if(!publishedTeachers.length){
+  const empty = document.createElement("div");
+  empty.className = "empty";
+  empty.textContent = publishedLoadError || "아직 GitHub에 등록된 선생님이 없습니다.";
+  list.append(empty);
+  return;
+ }
+ publishedTeachers.forEach(t=>{
+  const card = document.createElement("div");
+  card.className = "teacher-card";
+  const head = document.createElement("div");
+  head.className = "teacher-head";
+  const info = document.createElement("div");
+  const name = document.createElement("div");
+  name.className = "teacher-name";
+  name.textContent = t.name || "이름 미등록";
+  const meta = document.createElement("div");
+  meta.className = "teacher-meta";
+  meta.textContent = getPublishedImageCount(t) + "장의 사진 · GitHub 등록 완료";
+  info.append(name, meta);
+  const actions = document.createElement("div");
+  actions.className = "teacher-actions";
+  const preview = document.createElement("button");
+  preview.className = "btn secondary small";
+  preview.textContent = "개인 페이지 열기";
+  preview.onclick = ()=>window.open(getPublishedPageUrl(t.id), "_blank", "noopener");
+  const copy = document.createElement("button");
+  copy.className = "btn secondary small";
+  copy.textContent = "링크 복사";
+  copy.onclick = ()=>copyLink(getPublishedPageUrl(t.id));
+  actions.append(preview, copy);
+  head.append(info, actions);
+  card.append(head);
+  list.append(card);
+ });
 }
 
 function renderAdmin(){
@@ -472,35 +575,56 @@ async function copyLink(url){
 }
 
 async function exportZip(){
- if(!teachers.length){showToast("먼저 선생님을 등록해 주세요.");return}
- const total=teachers.reduce((sum,t)=>sum+t.images.length,0);
- if(!total){showToast("편지 이미지를 먼저 추가해 주세요.");return}
+ if(!teachers.length && !publishedTeachers.length){showToast("먼저 선생님을 등록해 주세요.");return}
+ if(publishedLoadError && !publishedTeachers.length){
+  showToast("기존 명단을 불러오지 못했습니다. GitHub 자료를 확인한 뒤 다시 시도해 주세요.");
+  return;
+ }
  if(typeof JSZip==="undefined"){showToast("ZIP 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.");return}
+
+ const newPhotoCount = teachers.reduce((sum,t)=>sum+t.images.length,0);
+ const existingPhotoCount = publishedTeachers.reduce((sum,t)=>sum+getPublishedImageCount(t),0);
+ if(!newPhotoCount && !existingPhotoCount){showToast("ZIP에 포함할 사진이 없습니다.");return}
 
  const button=$("exportZip");
  button.disabled=true;
  button.textContent="ZIP 파일 만드는 중...";
- $("exportStatus").textContent="사진 "+total+"장을 정리하고 있습니다.";
+ $("exportStatus").textContent="기존 사진 " + existingPhotoCount + "장과 새 사진 " + newPhotoCount + "장을 정리하고 있습니다.";
 
  try{
   const zip=new JSZip();
-  const imageRoot=zip.folder("images");
   const data={};
 
+  // 이미 GitHub에 등록된 선생님과 사진을 ZIP에 그대로 포함합니다.
+  for(const t of publishedTeachers){
+   const originalImages = Array.isArray(t.images) ? t.images : [];
+   const preservedImages = [];
+   for(const item of originalImages){
+    const path = getPublishedImagePath(item);
+    if(!path) continue;
+    const imageUrl = new URL(path, document.baseURI);
+    const response = await fetch(imageUrl.href, { cache: "no-store" });
+    if(!response.ok) throw new Error("기존 사진을 가져오지 못했습니다: " + path);
+    const blob = await response.blob();
+    zip.file(path, blob);
+    preservedImages.push(typeof item === "string" ? item : { ...item });
+   }
+   data[t.id] = { ...t, images: preservedImages };
+   delete data[t.id].id;
+  }
+
+  // 이번 관리자 화면에서 새로 등록한 선생님 자료를 추가합니다.
   for(let i=0;i<teachers.length;i++){
    const t=teachers[i];
-   const folder=imageRoot.folder(t.id);
    const imagePaths=[];
-
    for(let j=0;j<t.images.length;j++){
     const photo=t.images[j];
-    const ext=photo.type==="image/png"?"png":
-              photo.type==="image/webp"?"webp":"jpg";
+    const ext=photo.type==="image/png"?"png":photo.type==="image/webp"?"webp":"jpg";
     const filename=String(j+1).padStart(2,"0")+"."+ext;
-    folder.file(filename,photo.file);
-    imagePaths.push("images/"+t.id+"/"+filename);
+    const path="images/"+t.id+"/"+filename;
+    zip.file(path, photo.file);
+    imagePaths.push(path);
    }
-
    data[t.id]={
     name:t.name,
     intro:"한 해 동안 함께해 주셔서 감사합니다.\n선생님께 전하고 싶은 마음을 모았습니다.",
@@ -515,19 +639,14 @@ async function exportZip(){
 `TEACHER RECAP 2026 - 업로드 안내
 
 1. ZIP 압축을 풀어 주세요.
-2. images 폴더와 data 폴더를 기존 GitHub 저장소에 업로드해 주세요.
+2. 압축을 푼 폴더 안의 data 폴더와 images 폴더를 GitHub 저장소 최상위에 업로드해 주세요.
 3. 기존 index.html 파일은 유지해 주세요.
-4. GitHub Pages가 배포되면 아래 주소 형식으로 접속합니다.
+4. 기존에 등록된 선생님 자료와 이번에 추가한 선생님 자료가 모두 포함되어 있습니다.
 
-관리자 페이지:
-https://계정명.github.io/저장소이름/?admin=1
-
-개인 페이지:
+개인 페이지 주소 형식:
 https://계정명.github.io/저장소이름/?to=선생님코드
 
-주의:
-GitHub Pages에 올라간 사진과 페이지는 공개됩니다.
-개인 링크는 접근 권한을 제한하지 않습니다.
+주의: GitHub Pages에 올라간 사진과 페이지는 공개됩니다. 개인 링크는 접근 권한을 제한하지 않습니다.
 `);
 
   const blob=await zip.generateAsync({type:"blob"});
@@ -539,15 +658,15 @@ GitHub Pages에 올라간 사진과 페이지는 공개됩니다.
   a.click();
   a.remove();
   setTimeout(()=>URL.revokeObjectURL(objectURL),3000);
-  $("exportStatus").textContent="완료! ZIP 파일을 내려받았습니다. 압축을 풀고 GitHub에 업로드해 주세요.";
-  showToast("ZIP 파일 생성 완료!");
+  $("exportStatus").textContent="완료! 기존 " + publishedTeachers.length + "명과 새로 작업한 " + teachers.length + "명의 자료를 모두 포함했습니다.";
+  showToast("전체 자료 ZIP 생성 완료!");
  }catch(error){
   console.error(error);
   $("exportStatus").textContent="파일을 만드는 중 오류가 발생했습니다: "+error.message;
-  showToast("ZIP 생성에 실패했습니다.");
+  showToast("ZIP 생성에 실패했습니다. 기존 사진 경로와 GitHub 파일을 확인해 주세요.");
  }finally{
   button.disabled=false;
-  button.textContent="↓　GitHub 업로드용 ZIP 만들기";
+  button.textContent="↓　전체 자료 GitHub 업로드용 ZIP 만들기";
  }
 }
 
@@ -664,6 +783,7 @@ async function init() {
   if (isAdmin) {
     showScreen("admin");
     renderAdmin();
+    await loadPublishedTeachers();
     return;
   }
 
