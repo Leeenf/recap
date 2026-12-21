@@ -682,10 +682,12 @@ async function init() {
   }
 
   // 2. 관리자 페이지
-  if (isAdmin) {
-    renderAdmin();
-    return;
-  }
+
+if (isAdmin) {
+  showScreen("admin");
+  renderAdmin();
+  return;
+}
 
   // 3. 기본 접속 안내 페이지
   document.body.innerHTML = `
