@@ -1,13 +1,16 @@
-
 {
-  "teacher001": {
-    "name": "장주형 선생님",
-    "intro": "선생님께 전하는 2026년의 학생들의 편지입니다.",
-    "ending": "감사합니다.",
+  "teachermxwmy1iwwg5g": {
+    "name": "장주형",
+    "intro": "한 해 동안 함께해 주셔서 감사합니다.\n선생님께 전하고 싶은 마음을 모았습니다.",
+    "caption": "A little letter for you",
+    "ending": "함께해 주셔서 고맙습니다.\n선생님의 하루하루에 따뜻한 순간이 가득하기를 바랍니다.",
     "images": [
-      "images/teacher001/01.jpg",
-      "images/teacher001/02.jpg",
-      "images/teacher001/03.jpg"
+      "images/teachermxwmy1iwwg5g/01.jpg",
+      "images/teachermxwmy1iwwg5g/02.jpg",
+      "images/teachermxwmy1iwwg5g/03.jpg",
+      "images/teachermxwmy1iwwg5g/04.jpg",
+      "images/teachermxwmy1iwwg5g/05.jpg",
+      "images/teachermxwmy1iwwg5g/06.jpg"
     ]
   }
 }
